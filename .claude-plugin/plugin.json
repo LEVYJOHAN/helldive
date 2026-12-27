@@ -1,6 +1,6 @@
 {
   "name": "helldive",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Lets Claude see and control this computer: open apps, click, type, draw, point at things and run long click loops. Linux, Windows and Mac.",
   "author": {
     "name": "LEVYJOHAN",

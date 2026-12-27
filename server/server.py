@@ -130,7 +130,7 @@ def read():
         if method == "initialize":
             send({"id": ident, "result": {
                 "protocolVersion": params.get("protocolVersion", "2025-06-18"), "capabilities": {"tools": {}},
-                "serverInfo": {"name": "helldive", "version": "0.2.0"},
+                "serverInfo": {"name": "helldive", "version": "0.2.1"},
                 "instructions": f"See and control the user's own {SYSTEM} desktop. {SHORTCUTS} "
                                 "Use the helldive skill first: it says how."}})
         elif method == "tools/list":

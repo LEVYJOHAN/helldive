@@ -2,6 +2,10 @@
 
 **An open source Skydive alternative that runs inside Claude Code.** Tell Claude what you want, by typing or by voice, and it does it on your real desktop: opens apps, clicks, types, scrolls, draws, and points at things on your screen.
 
+![Helldive demo: Claude draws a cat in Excalidraw on an Ubuntu desktop, then circles the menu button to show where to export the image](demo/helldive-demo.gif)
+
+*Recorded at real speed with Claude Opus 5.6 on Ubuntu.*
+
 No API key and no extra subscription. It uses the Claude plan you already have. Free and MIT licensed.
 
 ```
