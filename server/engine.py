@@ -443,6 +443,8 @@ class Engine:
             for _ in range(int(step.get("times", 1))):
                 self._chord(step["keys"])
                 self._pause(0.03)
+            if not fast and re.search(r"(ctrl|control|alt|option|super|win|meta|cmd|command)\s*\+", step["keys"].lower()):
+                self.settle(first=0.25, quiet=0.12, limit=1.2)  # a shortcut may open something that the next step types into
         elif do == "hold":
             self._chord(step["keys"], float(step.get("seconds", 1)))
         elif do == "open":
