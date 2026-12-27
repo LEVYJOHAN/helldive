@@ -160,9 +160,12 @@ def tests():
             hands.engine.control.move(canvas[0] + 300 + n * 4, canvas[1] + 250)
             time.sleep(0.03)
     threading.Thread(target=nudge).start()
-    act({**stroke((50, 60), (700, 60)), "seconds": 3})
+    said = act({**stroke((50, 60), (700, 60)), "seconds": 3})
+    began = time.time()
+    hands.job.over.wait(20)
+    said += f" (and {time.time() - began:.1f}s more)"
     time.sleep(0.4)
-    check("lifts the pen when the user moves the mouse", len(events(since, "stroke")) == 2, events(since, "stroke"))
+    check("lifts the pen when the user moves the mouse", len(events(since, "stroke")) == 2, f"{events(since, 'stroke')} {said}")
 
     since = time.time()
     said = act({"do": "repeat", "times": 5000, "every": 0.05, "steps": [{"do": "click", **at(canvas, 300, 200)}]})

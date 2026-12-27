@@ -181,11 +181,21 @@ def use_system_python():
         os.execve(own, [own, "-B", os.path.join(HERE, "server.py")], {**os.environ, "HELLDIVE_SWITCHED": "1"})
 
 
+def keep_claude_apart():
+    """Move the line to Claude away from the usual places. On Windows, loading numpy or starting a program hangs
+    for good while another thread waits on the usual input. And a stray print must never reach Claude."""
+    sys.stdin = os.fdopen(os.dup(0), "r", encoding="utf-8")
+    sys.stdout = os.fdopen(os.dup(1), "w", encoding="utf-8", newline="\n")
+    nothing = os.open(os.devnull, os.O_RDWR)
+    os.dup2(nothing, 0)
+    os.dup2(2, 1)
+    os.close(nothing)
+
+
 def main():
     global hands, trouble
     use_system_python()
-    for stream in (sys.stdin, sys.stdout):
-        stream.reconfigure(encoding="utf-8")
+    keep_claude_apart()
     reader = threading.Thread(target=read, daemon=True)
     reader.start()
     wanted.wait()

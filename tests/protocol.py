@@ -3,6 +3,7 @@ import json
 import os
 import subprocess
 import sys
+import threading
 import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -11,6 +12,8 @@ root = os.path.abspath(os.path.join(HERE, ".."))
 begun = time.time()
 p = subprocess.Popen([config["command"], *(a.replace("${CLAUDE_PLUGIN_ROOT}", root) for a in config["args"])],
                      stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True, encoding="utf-8", bufsize=1)
+
+threading.Timer(100, p.kill).start()  # a hang must not cost minutes
 
 
 def ask(number, method, **params):
@@ -25,4 +28,5 @@ assert len(ask(2, "tools/list")["tools"]) == 3
 got = ask(3, "tools/call", name="stop", arguments={})  # loads everything, but does not touch the screen
 assert not got["isError"] and got["content"][0]["text"] == "Nothing was running."
 p.stdin.close()
-print("ended with", p.wait(10), "ALL GOOD")
+print("ended with", p.wait(10), "ALL GOOD", flush=True)
+os._exit(0)
