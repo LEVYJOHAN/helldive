@@ -1,0 +1,22 @@
+{
+  "name": "helldive",
+  "description": "Helldive: AI computer use for Linux, Windows and Mac, inside Claude Code",
+  "owner": {
+    "name": "LEVYJOHAN",
+    "url": "https://github.com/LEVYJOHAN"
+  },
+  "plugins": [
+    {
+      "name": "helldive",
+      "source": "./",
+      "description": "Lets Claude see and control this computer: open apps, click, type, draw, point at things and run long click loops. Linux, Windows and Mac.",
+      "category": "productivity",
+      "tags": [
+        "computer-use",
+        "desktop-automation",
+        "voice-control",
+        "linux"
+      ]
+    }
+  ]
+}

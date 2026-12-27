@@ -2,6 +2,27 @@
   "name": "helldive",
   "version": "0.2.0",
   "description": "Lets Claude see and control this computer: open apps, click, type, draw, point at things and run long click loops. Linux, Windows and Mac.",
+  "author": {
+    "name": "LEVYJOHAN",
+    "url": "https://github.com/LEVYJOHAN"
+  },
+  "homepage": "https://github.com/LEVYJOHAN/helldive",
+  "repository": "https://github.com/LEVYJOHAN/helldive",
+  "license": "MIT",
+  "keywords": [
+    "computer-use",
+    "desktop-automation",
+    "ai-agent",
+    "voice-control",
+    "claude-code",
+    "mcp",
+    "linux",
+    "ubuntu",
+    "gnome",
+    "wayland",
+    "windows",
+    "macos"
+  ],
   "mcpServers": {
     "screen": {
       "command": "uv",

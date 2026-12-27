@@ -210,7 +210,7 @@ def main():
         trouble = f"Helldive can't start here ({type(problem).__name__}: {problem})"
         if SYSTEM == "Linux" and isinstance(problem, (ImportError, ValueError)):
             trouble += (". It needs these packages: python3-gi python3-gi-cairo python3-numpy python3-pil gir1.2-gtk-3.0 "
-                        "gir1.2-gstreamer-1.0 gstreamer1.0-pipewire (Debian and Ubuntu names)")
+                        "gir1.2-gst-plugins-base-1.0 gstreamer1.0-pipewire (Debian and Ubuntu names)")
         loaded.set()
         reader.join()
         return
