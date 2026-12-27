@@ -1,0 +1,20 @@
+{
+  "name": "helldive",
+  "version": "0.2.0",
+  "description": "Lets Claude see and control this computer: open apps, click, type, draw, point at things and run long click loops. Linux, Windows and Mac.",
+  "mcpServers": {
+    "screen": {
+      "command": "uv",
+      "args": [
+        "run",
+        "--no-config",
+        "--no-project",
+        "--python",
+        ">=3.10",
+        "python",
+        "-B",
+        "${CLAUDE_PLUGIN_ROOT}/server/server.py"
+      ]
+    }
+  }
+}

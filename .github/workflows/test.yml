@@ -1,0 +1,23 @@
+name: test
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - run: pipx install uv
+      - run: uv run --no-config --no-project --python 3.12 python -B tests/protocol.py
+      - run: uv run --no-config --no-project --python 3.12 python -B tests/selftest.py out
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pictures-${{ matrix.os }}
+          path: out
+          retention-days: 3
